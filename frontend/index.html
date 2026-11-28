@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TextGenius — AI-Powered Text Generation Studio built with Bootstrap 5, Vanilla JavaScript, Node.js, Express.js, and MongoDB." />
+  <title>TextGenius — AI Text Generation Studio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="app-sidebar d-none d-lg-flex flex-column" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" data-nav="dashboard">
+          <span class="brand-icon" aria-hidden="true">
+            <i class="bi bi-stars"></i>
+          </span>
+          <div>
+            <span class="brand-name">TextGenius</span>
+            <span class="brand-tagline">AI Writing Studio</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav flex-grow-1">
+        <p class="nav-section-label">WORKSPACE</p>
+        <ul class="nav flex-column gap-1">
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link active" data-section="dashboard">
+              <i class="bi bi-grid-1x2-fill"></i>
+              <span>Home / Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link" data-section="generator">
+              <i class="bi bi-magic"></i>
+              <span>Text Generator</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link" data-section="history">
+              <i class="bi bi-clock-history"></i>
+              <span>Generation History</span>
+              <span class="badge rounded-pill nav-count-badge ms-auto" id="sidebarHistoryCount">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link" data-section="about">
+              <i class="bi bi-info-circle"></i>
+              <span>About</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Live Service Status Card -->
+      <div class="sidebar-footer">
+        <div class="status-panel mb-3">
+          <div class="status-row">
+            <span class="status-label"><i class="bi bi-cpu me-1"></i>AI API</span>
+            <span class="status-pill status-checking" id="sidebarAiStatus">Checking</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label"><i class="bi bi-database me-1"></i>MongoDB</span>
+            <span class="status-pill status-checking" id="sidebarDbStatus">Checking</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-theme-toggle w-100" id="themeToggleDesktop" aria-label="Toggle color theme">
+          <i class="bi bi-moon-stars-fill me-2" id="themeIconDesktop"></i>
+          <span id="themeLabelDesktop">Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile Offcanvas Sidebar -->
+    <div class="offcanvas offcanvas-start app-offcanvas" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom">
+        <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+          <span class="brand-icon brand-icon-sm"><i class="bi bi-stars"></i></span>
+          <span class="brand-name">TextGenius</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column">
+        <ul class="nav flex-column gap-1 flex-grow-1">
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link active" data-section="dashboard" data-bs-dismiss="offcanvas">
+              <i class="bi bi-grid-1x2-fill"></i>
+              <span>Home / Dashboard</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link" data-section="generator" data-bs-dismiss="offcanvas">
+              <i class="bi bi-magic"></i>
+              <span>Text Generator</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link" data-section="history" data-bs-dismiss="offcanvas">
+              <i class="bi bi-clock-history"></i>
+              <span>Generation History</span>
+              <span class="badge rounded-pill nav-count-badge ms-auto" id="mobileHistoryCount">0</span>
+            </button>
+          </li>
+          <li class="nav-item">
+            <button type="button" class="nav-link sidebar-link" data-section="about" data-bs-dismiss="offcanvas">
+              <i class="bi bi-info-circle"></i>
+              <span>About</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="pt-3 border-top">
+          <button type="button" class="btn btn-theme-toggle w-100" id="themeToggleMobile">
+            <i class="bi bi-moon-stars-fill me-2" id="themeIconMobile"></i>
+            <span id="themeLabelMobile">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Workspace Area -->
+    <div class="app-main">
+      <!-- Top Header Bar -->
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button
+            class="btn btn-icon d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileSidebar"
+            aria-controls="mobileSidebar"
+            aria-label="Open menu"
+          >
+            <i class="bi bi-list fs-4"></i>
+          </button>
+          <div>
+            <h1 class="topbar-title mb-0" id="pageTitle">Home / Dashboard</h1>
+            <p class="topbar-subtitle mb-0 d-none d-sm-block" id="pageSubtitle">
+              Overview of your AI writing studio and recent generations
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <span class="model-chip d-none md-flex d-md-inline-flex" id="activeModelChip" title="Configured AI model">
+            <span class="pulse-dot"></span>
+            <span id="activeModelText">Connecting...</span>
+          </span>
+          <button type="button" class="btn btn-primary btn-cta-sm" id="topNewGenBtn">
+            <i class="bi bi-plus-lg me-1"></i>
+            <span class="d-none d-sm-inline">New Text</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global System Notice Banner (shown only if API key or DB needs setup) -->
+      <div class="container-fluid px-3 px-md-4 pt-3 d-none" id="systemNoticeBanner">
+        <div class="alert alert-warning d-flex align-items-start gap-3 mb-0 shadow-sm border-0" role="alert">
+          <i class="bi bi-exclamation-triangle-fill fs-5 mt-1"></i>
+          <div class="flex-grow-1 small" id="systemNoticeText"></div>
+          <button type="button" class="btn-close" aria-label="Dismiss notice" id="dismissNoticeBtn"></button>
+        </div>
+      </div>
+
+      <!-- Main Section Views -->
+      <main class="app-content container-fluid px-3 px-md-4 py-4">
+        <!-- =========================================================
+             SECTION 1: HOME / DASHBOARD
+        ========================================================== -->
+        <section id="section-dashboard" class="app-section active" aria-label="Home Dashboard">
+          <!-- Hero Banner -->
+          <div class="hero-card mb-4">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-8">
+                <span class="hero-badge">
+                  <i class="bi bi-lightning-charge-fill me-1"></i>Powered by Real AI APIs
+                </span>
+                <h2 class="hero-title mt-3 mb-2">
+                  Create compelling content in seconds with <span class="text-gradient">TextGenius</span>
+                </h2>
+                <p class="hero-desc mb-4">
+                  Draft blog posts, polished emails, social captions, essays, product copy, and short stories — tailored to your exact tone, length, and creativity level.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-light btn-lg fw-semibold hero-primary-btn" data-jump="generator">
+                    <i class="bi bi-magic me-2"></i>Start Generating
+                  </button>
+                  <button type="button" class="btn btn-outline-light btn-lg" data-jump="history">
+                    <i class="bi bi-clock-history me-2"></i>View History
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-4 d-none d-lg-block">
+                <div class="hero-preview-box">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="ms-auto small opacity-75 font-mono">AI Studio</span>
+                  </div>
+                  <div class="small opacity-90 mb-2 font-mono">&gt; Prompt: Launch blog post for eco-smart bottle</div>
+                  <div class="small opacity-75">
+                    "Meet HydroLeaf — hydration redesigned with aerospace-grade recycled steel and smart temperature tracking..."
+                  </div>
+                  <div class="d-flex gap-2 mt-3 flex-wrap">
+                    <span class="badge bg-white bg-opacity-25">Blog Post</span>
+                    <span class="badge bg-white bg-opacity-25">Creative</span>
+                    <span class="badge bg-white bg-opacity-25">Saved</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon stat-icon-indigo"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div>
+                  <div class="stat-label">Total Generations</div>
+                  <div class="stat-value" id="statTotalGenerations">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon stat-icon-cyan"><i class="bi bi-fonts"></i></div>
+                <div>
+                  <div class="stat-label">Words Generated</div>
+                  <div class="stat-value" id="statTotalWords">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon stat-icon-violet"><i class="bi bi-award-fill"></i></div>
+                <div>
+                  <div class="stat-label">Top Content Type</div>
+                  <div class="stat-value stat-value-sm" id="statTopType">—</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon stat-icon-emerald"><i class="bi bi-cpu-fill"></i></div>
+                <div>
+                  <div class="stat-label">AI Engine Status</div>
+                  <div class="stat-value stat-value-sm" id="statAiEngine">Checking...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Templates & Recent Activity -->
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="surface-card h-100">
+                <div class="card-header-custom">
+                  <div>
+                    <h3 class="section-card-title mb-0">Quick-Start Templates</h3>
+                    <p class="text-muted small mb-0">Click a template to launch the Text Generator pre-configured</p>
+                  </div>
+                </div>
+                <div class="row g-3" id="quickTemplatesGrid">
+                  <!-- Rendered dynamically by app.js -->
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="surface-card h-100 d-flex flex-column">
+                <div class="card-header-custom">
+                  <div>
+                    <h3 class="section-card-title mb-0">Recent Generations</h3>
+                    <p class="text-muted small mb-0">Latest outputs stored in MongoDB</p>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-link text-decoration-none p-0" data-jump="history">
+                    See all <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+                <div id="dashboardRecentList" class="recent-list flex-grow-1">
+                  <div class="empty-state-mini">
+                    <i class="bi bi-journal-text"></i>
+                    <p class="mb-0">No generations yet. Create your first piece of content!</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 2: TEXT GENERATOR WORKSPACE
+        ========================================================== -->
+        <section id="section-generator" class="app-section" aria-label="Text Generator Workspace">
+          <div class="row g-4 align-items-start">
+            <!-- Left Panel: Prompt & Options -->
+            <div class="col-xl-5">
+              <div class="surface-card">
+                <div class="card-header-custom">
+                  <div>
+                    <h2 class="section-card-title mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Prompt Studio</h2>
+                    <p class="text-muted small mb-0">Configure your prompt, format, tone, and creativity</p>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="clearAllBtn" title="Clear input and output">
+                    <i class="bi bi-eraser me-1"></i>Clear
+                  </button>
+                </div>
+
+                <form id="generatorForm" novalidate>
+                  <!-- Prompt Input -->
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <label for="promptInput" class="form-label fw-semibold mb-0">
+                        Your Prompt <span class="text-danger">*</span>
+                      </label>
+                      <span class="small text-muted font-mono" id="promptCharCounter">0 / 5,000</span>
+                    </div>
+                    <textarea
+                      class="form-control prompt-textarea"
+                      id="promptInput"
+                      rows="5"
+                      maxlength="5000"
+                      placeholder="Describe what you want TextGenius to write... e.g., 'Write a blog post about how AI tools are transforming modern web development for students.'"
+                      required
+                    ></textarea>
+                    <div class="invalid-feedback" id="promptErrorMsg">
+                      Please enter a prompt of at least 3 characters.
+                    </div>
+
+                    <!-- Quick Prompt Starters -->
+                    <div class="prompt-chips mt-2" aria-label="Example prompt starters">
+                      <span class="small text-muted me-1">Try:</span>
+                      <button type="button" class="prompt-chip" data-sample-prompt="Write an engaging blog post explaining how cloud computing helps startups scale faster." data-sample-type="blog_post" data-sample-tone="informative">Cloud Blog</button>
+                      <button type="button" class="prompt-chip" data-sample-prompt="Write a polite follow-up email after a software engineering internship interview thanking the team." data-sample-type="email" data-sample-tone="professional">Interview Email</button>
+                      <button type="button" class="prompt-chip" data-sample-prompt="Create an exciting Instagram caption launching our new noise-cancelling wireless headphones." data-sample-type="social_media" data-sample-tone="creative">Launch Caption</button>
+                    </div>
+                  </div>
+
+                  <!-- Content Type & Tone -->
+                  <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                      <label for="contentTypeSelect" class="form-label fw-semibold">Content Type</label>
+                      <select class="form-select" id="contentTypeSelect">
+                        <option value="blog_post">Blog Posts</option>
+                        <option value="email">Emails</option>
+                        <option value="social_media">Social Media Captions</option>
+                        <option value="product_description">Product Descriptions</option>
+                        <option value="essay">Essay Writing</option>
+                        <option value="short_story">Short Stories</option>
+                        <option value="general" selected>General Text</option>
+                      </select>
+                    </div>
+                    <div class="col-sm-6">
+                      <label for="toneSelect" class="form-label fw-semibold">Tone</label>
+                      <select class="form-select" id="toneSelect">
+                        <option value="professional" selected>Professional</option>
+                        <option value="friendly">Friendly</option>
+                        <option value="creative">Creative</option>
+                        <option value="informative">Informative</option>
+                        <option value="formal">Formal</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Desired Output Length -->
+                  <div class="mb-3">
+                    <label class="form-label fw-semibold d-block">Desired Output Length</label>
+                    <div class="btn-group w-100 segmented-control" role="group" aria-label="Output length selection">
+                      <input type="radio" class="btn-check" name="outputLength" id="lenShort" value="short" autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="lenShort">Short<span class="seg-sub">~150w</span></label>
+
+                      <input type="radio" class="btn-check" name="outputLength" id="lenMedium" value="medium" autocomplete="off" checked />
+                      <label class="btn btn-outline-secondary" for="lenMedium">Medium<span class="seg-sub">~350w</span></label>
+
+                      <input type="radio" class="btn-check" name="outputLength" id="lenLong" value="long" autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="lenLong">Long<span class="seg-sub">~650w</span></label>
+
+                      <input type="radio" class="btn-check" name="outputLength" id="lenDetailed" value="detailed" autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="lenDetailed">Detailed<span class="seg-sub">~1000w</span></label>
+                    </div>
+                  </div>
+
+                  <!-- Creativity Options -->
+                  <div class="mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <label class="form-label fw-semibold mb-0">Creativity Level</label>
+                      <span class="badge creativity-temp-badge font-mono" id="creativityTempLabel">Temp: 0.65 (Balanced)</span>
+                    </div>
+                    <div class="btn-group w-100 segmented-control" role="group" aria-label="Creativity level selection">
+                      <input type="radio" class="btn-check" name="creativityLevel" id="crePrecise" value="precise" autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="crePrecise">Precise</label>
+
+                      <input type="radio" class="btn-check" name="creativityLevel" id="creBalanced" value="balanced" autocomplete="off" checked />
+                      <label class="btn btn-outline-secondary" for="creBalanced">Balanced</label>
+
+                      <input type="radio" class="btn-check" name="creativityLevel" id="creCreative" value="creative" autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="creCreative">Creative</label>
+
+                      <input type="radio" class="btn-check" name="creativityLevel" id="creImaginative" value="imaginative" autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="creImaginative">High</label>
+                    </div>
+                  </div>
+
+                  <!-- Additional Instructions -->
+                  <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <label for="additionalInstructionsInput" class="form-label fw-semibold mb-0">
+                        Additional Instructions <span class="text-muted fw-normal small">(Optional)</span>
+                      </label>
+                      <span class="small text-muted font-mono" id="instructionsCharCounter">0 / 1,000</span>
+                    </div>
+                    <textarea
+                      class="form-control"
+                      id="additionalInstructionsInput"
+                      rows="2"
+                      maxlength="1000"
+                      placeholder="e.g., Include 3 bullet points, target college students, avoid jargon, end with a call-to-action..."
+                    ></textarea>
+                  </div>
+
+                  <!-- Generate Button -->
+                  <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg btn-generate" id="generateBtn">
+                      <span class="btn-generate-content">
+                        <i class="bi bi-stars me-2"></i>Generate Content
+                      </span>
+                      <span class="btn-generate-loading d-none">
+                        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        Generating with AI...
+                      </span>
+                    </button>
+                    <p class="text-center text-muted small mb-0">
+                      Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (or <kbd>⌘</kbd> + <kbd>Enter</kbd>) to generate
+                    </p>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right Panel: Output Viewer -->
+            <div class="col-xl-7">
+              <div class="surface-card output-card d-flex flex-column">
+                <div class="card-header-custom flex-wrap gap-2">
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <h2 class="section-card-title mb-0"><i class="bi bi-file-earmark-richtext me-2 text-primary"></i>Generated Output</h2>
+                    <div id="outputMetaBadges" class="d-flex gap-1 flex-wrap"></div>
+                  </div>
+
+                  <div class="output-actions d-flex align-items-center gap-1 flex-wrap">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="copyOutputBtn" disabled title="Copy generated text to clipboard">
+                      <i class="bi bi-clipboard me-1"></i><span>Copy</span>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="regenerateBtn" disabled title="Regenerate using the same prompt">
+                      <i class="bi bi-arrow-repeat me-1"></i><span>Regenerate</span>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="downloadOutputBtn" disabled title="Download as .txt file">
+                      <i class="bi bi-download me-1"></i><span class="d-none d-sm-inline">Export</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Error Display Area -->
+                <div id="generatorErrorBox" class="alert alert-danger d-none align-items-start gap-2 mb-3" role="alert">
+                  <i class="bi bi-exclamation-octagon-fill fs-5 mt-1"></i>
+                  <div class="flex-grow-1">
+                    <div class="fw-semibold" id="generatorErrorTitle">Generation Failed</div>
+                    <div class="small" id="generatorErrorText"></div>
+                  </div>
+                  <button type="button" class="btn-close" aria-label="Close error" id="closeGenErrorBtn"></button>
+                </div>
+
+                <!-- Output Viewport -->
+                <div class="output-viewport flex-grow-1 position-relative">
+                  <!-- Empty Placeholder -->
+                  <div id="outputEmptyState" class="output-empty-state">
+                    <div class="empty-orb">
+                      <i class="bi bi-stars"></i>
+                    </div>
+                    <h3 class="h5 fw-bold mt-3 mb-1">Ready when you are</h3>
+                    <p class="text-muted small mb-0 text-center max-w-sm">
+                      Enter a prompt on the left, pick your content type and tone, and hit <strong>Generate Content</strong> to craft AI-powered text.
+                    </p>
+                  </div>
+
+                  <!-- Loading State -->
+                  <div id="outputLoadingState" class="output-loading-state d-none" aria-live="polite">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                      <div class="ai-spinner"></div>
+                      <div>
+                        <div class="fw-semibold">TextGenius AI is writing...</div>
+                        <div class="small text-muted">Sending your prompt securely through Express backend</div>
+                      </div>
+                    </div>
+                    <div class="skeleton-line w-75"></div>
+                    <div class="skeleton-line w-100"></div>
+                    <div class="skeleton-line w-90"></div>
+                    <div class="skeleton-line w-100 mt-3"></div>
+                    <div class="skeleton-line w-60"></div>
+                  </div>
+
+                  <!-- Generated Content Display -->
+                  <div id="outputContentDisplay" class="output-content d-none" aria-live="polite"></div>
+                </div>
+
+                <!-- Metrics Footer -->
+                <div class="output-footer mt-3 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <div class="d-flex flex-wrap gap-3 small">
+                    <span class="metric-pill">
+                      <i class="bi bi-text-paragraph me-1 text-primary"></i>
+                      <strong id="outputWordCount">0</strong> words
+                    </span>
+                    <span class="metric-pill">
+                      <i class="bi bi-hash me-1 text-primary"></i>
+                      <strong id="outputCharCount">0</strong> characters
+                    </span>
+                    <span class="metric-pill">
+                      <i class="bi bi-clock me-1 text-primary"></i>
+                      <strong id="outputReadTime">0 min</strong> read
+                    </span>
+                  </div>
+                  <div class="small text-muted" id="outputSavedStatus">
+                    <i class="bi bi-cloud-check me-1"></i>Auto-saves to MongoDB history
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             SECTION 3: GENERATION HISTORY
+        ========================================================== -->
+        <section id="section-history" class="app-section" aria-label="Generation History">
+          <div class="surface-card mb-4">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label for="historySearchInput" class="form-label small fw-semibold mb-1">Search History</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-search"></i></span>
+                  <input
+                    type="search"
+                    class="form-control"
+                    id="historySearchInput"
+                    placeholder="Search prompts or generated text..."
+                  />
+                </div>
+              </div>
+              <div class="col-6 col-md-2">
+                <label for="historyTypeFilter" class="form-label small fw-semibold mb-1">Content Type</label>
+                <select class="form-select" id="historyTypeFilter">
+                  <option value="all">All Types</option>
+                  <option value="blog_post">Blog Posts</option>
+                  <option value="email">Emails</option>
+                  <option value="social_media">Social Media</option>
+                  <option value="product_description">Product Desc</option>
+                  <option value="essay">Essay Writing</option>
+                  <option value="short_story">Short Stories</option>
+                  <option value="general">General Text</option>
+                </select>
+              </div>
+              <div class="col-6 col-md-2">
+                <label for="historyToneFilter" class="form-label small fw-semibold mb-1">Tone</label>
+                <select class="form-select" id="historyToneFilter">
+                  <option value="all">All Tones</option>
+                  <option value="professional">Professional</option>
+                  <option value="friendly">Friendly</option>
+                  <option value="creative">Creative</option>
+                  <option value="informative">Informative</option>
+                  <option value="formal">Formal</option>
+                </select>
+              </div>
+              <div class="col-md-3 d-flex gap-2 justify-content-md-end">
+                <button type="button" class="btn btn-outline-secondary flex-fill flex-md-grow-0" id="refreshHistoryBtn" title="Refresh history">
+                  <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                </button>
+                <button type="button" class="btn btn-outline-danger flex-fill flex-md-grow-0" id="clearAllHistoryBtn">
+                  <i class="bi bi-trash3 me-1"></i>Clear All
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- History Error Banner -->
+          <div id="historyErrorBox" class="alert alert-warning d-none mb-4" role="alert"></div>
+
+          <!-- History Cards Grid -->
+          <div id="historyGrid" class="row g-3">
+            <!-- Dynamically rendered -->
+          </div>
+
+          <!-- History Empty State -->
+          <div id="historyEmptyState" class="surface-card text-center py-5 d-none">
+            <div class="empty-orb mx-auto mb-3"><i class="bi bi-clock-history"></i></div>
+            <h3 class="h5 fw-bold mb-1">No generation history found</h3>
+            <p class="text-muted small mb-3">Generate text in the Text Generator or try clearing your search filters.</p>
+            <button type="button" class="btn btn-primary" data-jump="generator">
+              <i class="bi bi-magic me-1"></i>Open Text Generator
+            </button>
+          </div>
+
+          <!-- Pagination -->
+          <nav id="historyPaginationNav" class="mt-4 d-none" aria-label="History pagination">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <span class="small text-muted" id="historyPaginationInfo"></span>
+              <div class="btn-group">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="historyPrevBtn">
+                  <i class="bi bi-chevron-left me-1"></i>Previous
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="historyNextBtn">
+                  Next<i class="bi bi-chevron-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </nav>
+        </section>
+
+        <!-- =========================================================
+             SECTION 4: ABOUT
+        ========================================================== -->
+        <section id="section-about" class="app-section" aria-label="About TextGenius">
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="surface-card mb-4">
+                <span class="badge bg-primary-subtle text-primary mb-2">Web Development Practical Project</span>
+                <h2 class="h4 fw-bold mb-2">About TextGenius</h2>
+                <p class="text-muted">
+                  <strong>TextGenius</strong> is a full-stack AI-powered text generation web application designed to help students, writers, marketers, and developers craft high-quality written content rapidly. It combines a clean, responsive Bootstrap 5 &amp; Vanilla JavaScript frontend with a secure Node.js + Express.js backend and MongoDB persistence.
+                </p>
+
+                <h3 class="h6 fw-bold mt-4 mb-3">How It Works (Secure Architecture)</h3>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <div class="arch-step">
+                      <span class="arch-num">01</span>
+                      <h4 class="h6 fw-semibold mt-2 mb-1">Prompt &amp; Options</h4>
+                      <p class="small text-muted mb-0">The browser sends your prompt, content type, tone, length, and creativity level to Express REST APIs.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="arch-step">
+                      <span class="arch-num">02</span>
+                      <h4 class="h6 fw-semibold mt-2 mb-1">Server-Side AI Call</h4>
+                      <p class="small text-muted mb-0">Express validates input, enforces rate limits, and invokes the configured real AI API using secret <code>.env</code> keys.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="arch-step">
+                      <span class="arch-num">03</span>
+                      <h4 class="h6 fw-semibold mt-2 mb-1">MongoDB Storage</h4>
+                      <p class="small text-muted mb-0">Generated text, word/character counts, and metadata are saved via Mongoose so you can search, view, or delete them anytime.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <h3 class="h6 fw-bold mt-4 mb-3">Technology Stack</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-badge"><i class="bi bi-filetype-html me-1"></i>HTML5</span>
+                  <span class="tech-badge"><i class="bi bi-filetype-css me-1"></i>CSS3</span>
+                  <span class="tech-badge"><i class="bi bi-bootstrap-fill me-1"></i>Bootstrap 5</span>
+                  <span class="tech-badge"><i class="bi bi-filetype-js me-1"></i>Vanilla JavaScript</span>
+                  <span class="tech-badge"><i class="bi bi-hexagon-fill me-1"></i>Node.js</span>
+                  <span class="tech-badge"><i class="bi bi-hdd-network me-1"></i>Express.js</span>
+                  <span class="tech-badge"><i class="bi bi-database-fill me-1"></i>MongoDB &amp; Mongoose</span>
+                  <span class="tech-badge"><i class="bi bi-stars me-1"></i>Gemini / OpenAI / Groq APIs</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="surface-card mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h3 class="h6 fw-bold mb-0"><i class="bi bi-activity me-2 text-primary"></i>Live System Diagnostics</h3>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="recheckHealthBtn">
+                    <i class="bi bi-arrow-clockwise"></i>
+                  </button>
+                </div>
+                <ul class="list-unstyled diagnostics-list mb-0" id="aboutDiagnosticsList">
+                  <li><span>Backend API</span><strong id="diagApi">Checking...</strong></li>
+                  <li><span>MongoDB Database</span><strong id="diagDb">Checking...</strong></li>
+                  <li><span>AI Provider</span><strong id="diagProvider">—</strong></li>
+                  <li><span>AI Model</span><strong id="diagModel" class="font-mono small">—</strong></li>
+                  <li><span>API Key Configured</span><strong id="diagKeyStatus">—</strong></li>
+                </ul>
+              </div>
+
+              <div class="surface-card">
+                <h3 class="h6 fw-bold mb-2"><i class="bi bi-shield-lock me-2 text-primary"></i>Security Highlights</h3>
+                <ul class="small text-muted ps-3 mb-0 d-flex flex-column gap-2">
+                  <li>API keys live exclusively in backend <code>.env</code> variables — never bundled or sent to the browser.</li>
+                  <li>Server-side validation, Helmet security headers, and sliding-window rate limiting protect every endpoint.</li>
+                  <li>All rendered AI output is HTML-escaped to prevent Cross-Site Scripting (XSS).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW HISTORY ITEM MODAL
+  ========================================================== -->
+  <div class="modal fade" id="viewHistoryModal" tabindex="-1" aria-labelledby="viewHistoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h3 class="modal-title h5 fw-bold mb-1" id="viewHistoryModalLabel">Saved Generation</h3>
+            <div class="d-flex flex-wrap gap-1" id="modalMetaBadges"></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <div class="small fw-semibold text-uppercase text-muted mb-1">Prompt</div>
+            <div class="p-3 rounded-3 prompt-preview-box" id="modalPromptText"></div>
+          </div>
+          <div class="mb-3 d-none" id="modalInstructionsWrap">
+            <div class="small fw-semibold text-uppercase text-muted mb-1">Additional Instructions</div>
+            <div class="p-2 px-3 rounded-3 prompt-preview-box small" id="modalInstructionsText"></div>
+          </div>
+          <div>
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small fw-semibold text-uppercase text-muted">Generated Content</span>
+              <span class="small text-muted font-mono" id="modalCountsText"></span>
+            </div>
+            <div class="p-3 rounded-3 modal-output-box" id="modalOutputContent"></div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between flex-wrap gap-2">
+          <span class="small text-muted" id="modalTimestampText"></span>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-outline-danger btn-sm" id="modalDeleteBtn">
+              <i class="bi bi-trash3 me-1"></i>Delete
+            </button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="modalReuseBtn">
+              <i class="bi bi-arrow-up-right-square me-1"></i>Load in Generator
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="modalCopyBtn">
+              <i class="bi bi-clipboard me-1"></i>Copy Text
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DELETE CONFIRMATION MODAL
+  ========================================================== -->
+  <div class="modal fade" id="confirmDeleteModal" tabindex="-1" aria-labelledby="confirmDeleteLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h3 class="modal-title h6 fw-bold" id="confirmDeleteLabel">Confirm Deletion</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small text-muted" id="confirmDeleteMessage">
+          Are you sure you want to delete this generation? This action cannot be undone.
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-sm btn-danger" id="confirmDeleteActionBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Bootstrap 5.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+  <!-- Application Vanilla JS Modules -->
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "textgenius",
+  "version": "1.0.0",
+  "description": "TextGenius - Modern AI-Powered Text Generation Web Application built with HTML5, CSS3, Bootstrap 5, Vanilla JavaScript, Node.js, Express.js, and MongoDB.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "node --test backend/tests/*.test.js"
+  },
+  "keywords": [
+    "ai",
+    "text-generation",
+    "gemini",
+    "openai",
+    "express",
+    "mongodb",
+    "mongoose",
+    "bootstrap-5",
+    "vanilla-js"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "mongoose": "^8.9.5"
+  }
+}
