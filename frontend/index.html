@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="TextGenius — AI-Powered Text Generation Studio built with Bootstrap 5, Vanilla JavaScript, Node.js, Express.js, and MongoDB." />
+  <meta name="description"
+    content="TextGenius — AI-Powered Text Generation Studio built with Bootstrap 5, Vanilla JavaScript, Node.js, Express.js, and MongoDB." />
   <title>TextGenius — AI Text Generation Studio</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"
+    crossorigin="anonymous" />
 
   <!-- Custom Styles -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
+
 <body>
   <div class="app-shell">
     <!-- Desktop Sidebar -->
@@ -78,7 +85,8 @@
           </div>
         </div>
 
-        <button type="button" class="btn btn-theme-toggle w-100" id="themeToggleDesktop" aria-label="Toggle color theme">
+        <button type="button" class="btn btn-theme-toggle w-100" id="themeToggleDesktop"
+          aria-label="Toggle color theme">
           <i class="bi bi-moon-stars-fill me-2" id="themeIconDesktop"></i>
           <span id="themeLabelDesktop">Dark Mode</span>
         </button>
@@ -86,7 +94,8 @@
     </aside>
 
     <!-- Mobile Offcanvas Sidebar -->
-    <div class="offcanvas offcanvas-start app-offcanvas" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+    <div class="offcanvas offcanvas-start app-offcanvas" tabindex="-1" id="mobileSidebar"
+      aria-labelledby="mobileSidebarLabel">
       <div class="offcanvas-header border-bottom">
         <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
           <span class="brand-icon brand-icon-sm"><i class="bi bi-stars"></i></span>
@@ -97,7 +106,8 @@
       <div class="offcanvas-body d-flex flex-column">
         <ul class="nav flex-column gap-1 flex-grow-1">
           <li class="nav-item">
-            <button type="button" class="nav-link sidebar-link active" data-section="dashboard" data-bs-dismiss="offcanvas">
+            <button type="button" class="nav-link sidebar-link active" data-section="dashboard"
+              data-bs-dismiss="offcanvas">
               <i class="bi bi-grid-1x2-fill"></i>
               <span>Home / Dashboard</span>
             </button>
@@ -137,14 +147,8 @@
       <!-- Top Header Bar -->
       <header class="app-topbar">
         <div class="d-flex align-items-center gap-3">
-          <button
-            class="btn btn-icon d-lg-none"
-            type="button"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#mobileSidebar"
-            aria-controls="mobileSidebar"
-            aria-label="Open menu"
-          >
+          <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#mobileSidebar" aria-controls="mobileSidebar" aria-label="Open menu">
             <i class="bi bi-list fs-4"></i>
           </button>
           <div>
@@ -193,7 +197,8 @@
                   Create compelling content in seconds with <span class="text-gradient">TextGenius</span>
                 </h2>
                 <p class="hero-desc mb-4">
-                  Draft blog posts, polished emails, social captions, essays, product copy, and short stories — tailored to your exact tone, length, and creativity level.
+                  Draft blog posts, polished emails, social captions, essays, product copy, and short stories — tailored
+                  to your exact tone, length, and creativity level.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
                   <button type="button" class="btn btn-light btn-lg fw-semibold hero-primary-btn" data-jump="generator">
@@ -214,7 +219,8 @@
                   </div>
                   <div class="small opacity-90 mb-2 font-mono">&gt; Prompt: Launch blog post for eco-smart bottle</div>
                   <div class="small opacity-75">
-                    "Meet HydroLeaf — hydration redesigned with aerospace-grade recycled steel and smart temperature tracking..."
+                    "Meet HydroLeaf — hydration redesigned with aerospace-grade recycled steel and smart temperature
+                    tracking..."
                   </div>
                   <div class="d-flex gap-2 mt-3 flex-wrap">
                     <span class="badge bg-white bg-opacity-25">Blog Post</span>
@@ -314,10 +320,12 @@
               <div class="surface-card">
                 <div class="card-header-custom">
                   <div>
-                    <h2 class="section-card-title mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Prompt Studio</h2>
+                    <h2 class="section-card-title mb-0"><i class="bi bi-sliders me-2 text-primary"></i>Prompt Studio
+                    </h2>
                     <p class="text-muted small mb-0">Configure your prompt, format, tone, and creativity</p>
                   </div>
-                  <button type="button" class="btn btn-sm btn-outline-secondary" id="clearAllBtn" title="Clear input and output">
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="clearAllBtn"
+                    title="Clear input and output">
                     <i class="bi bi-eraser me-1"></i>Clear
                   </button>
                 </div>
@@ -331,14 +339,9 @@
                       </label>
                       <span class="small text-muted font-mono" id="promptCharCounter">0 / 5,000</span>
                     </div>
-                    <textarea
-                      class="form-control prompt-textarea"
-                      id="promptInput"
-                      rows="5"
-                      maxlength="5000"
+                    <textarea class="form-control prompt-textarea" id="promptInput" rows="5" maxlength="5000"
                       placeholder="Describe what you want TextGenius to write... e.g., 'Write a blog post about how AI tools are transforming modern web development for students.'"
-                      required
-                    ></textarea>
+                      required></textarea>
                     <div class="invalid-feedback" id="promptErrorMsg">
                       Please enter a prompt of at least 3 characters.
                     </div>
@@ -346,9 +349,15 @@
                     <!-- Quick Prompt Starters -->
                     <div class="prompt-chips mt-2" aria-label="Example prompt starters">
                       <span class="small text-muted me-1">Try:</span>
-                      <button type="button" class="prompt-chip" data-sample-prompt="Write an engaging blog post explaining how cloud computing helps startups scale faster." data-sample-type="blog_post" data-sample-tone="informative">Cloud Blog</button>
-                      <button type="button" class="prompt-chip" data-sample-prompt="Write a polite follow-up email after a software engineering internship interview thanking the team." data-sample-type="email" data-sample-tone="professional">Interview Email</button>
-                      <button type="button" class="prompt-chip" data-sample-prompt="Create an exciting Instagram caption launching our new noise-cancelling wireless headphones." data-sample-type="social_media" data-sample-tone="creative">Launch Caption</button>
+                      <button type="button" class="prompt-chip"
+                        data-sample-prompt="Write an engaging blog post explaining how cloud computing helps startups scale faster."
+                        data-sample-type="blog_post" data-sample-tone="informative">Cloud Blog</button>
+                      <button type="button" class="prompt-chip"
+                        data-sample-prompt="Write a polite follow-up email after a software engineering internship interview thanking the team."
+                        data-sample-type="email" data-sample-tone="professional">Interview Email</button>
+                      <button type="button" class="prompt-chip"
+                        data-sample-prompt="Create an exciting Instagram caption launching our new noise-cancelling wireless headphones."
+                        data-sample-type="social_media" data-sample-tone="creative">Launch Caption</button>
                     </div>
                   </div>
 
@@ -382,17 +391,25 @@
                   <div class="mb-3">
                     <label class="form-label fw-semibold d-block">Desired Output Length</label>
                     <div class="btn-group w-100 segmented-control" role="group" aria-label="Output length selection">
-                      <input type="radio" class="btn-check" name="outputLength" id="lenShort" value="short" autocomplete="off" />
-                      <label class="btn btn-outline-secondary" for="lenShort">Short<span class="seg-sub">~150w</span></label>
+                      <input type="radio" class="btn-check" name="outputLength" id="lenShort" value="short"
+                        autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="lenShort">Short<span
+                          class="seg-sub">~150w</span></label>
 
-                      <input type="radio" class="btn-check" name="outputLength" id="lenMedium" value="medium" autocomplete="off" checked />
-                      <label class="btn btn-outline-secondary" for="lenMedium">Medium<span class="seg-sub">~350w</span></label>
+                      <input type="radio" class="btn-check" name="outputLength" id="lenMedium" value="medium"
+                        autocomplete="off" checked />
+                      <label class="btn btn-outline-secondary" for="lenMedium">Medium<span
+                          class="seg-sub">~350w</span></label>
 
-                      <input type="radio" class="btn-check" name="outputLength" id="lenLong" value="long" autocomplete="off" />
-                      <label class="btn btn-outline-secondary" for="lenLong">Long<span class="seg-sub">~650w</span></label>
+                      <input type="radio" class="btn-check" name="outputLength" id="lenLong" value="long"
+                        autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="lenLong">Long<span
+                          class="seg-sub">~650w</span></label>
 
-                      <input type="radio" class="btn-check" name="outputLength" id="lenDetailed" value="detailed" autocomplete="off" />
-                      <label class="btn btn-outline-secondary" for="lenDetailed">Detailed<span class="seg-sub">~1000w</span></label>
+                      <input type="radio" class="btn-check" name="outputLength" id="lenDetailed" value="detailed"
+                        autocomplete="off" />
+                      <label class="btn btn-outline-secondary" for="lenDetailed">Detailed<span
+                          class="seg-sub">~1000w</span></label>
                     </div>
                   </div>
 
@@ -400,19 +417,24 @@
                   <div class="mb-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                       <label class="form-label fw-semibold mb-0">Creativity Level</label>
-                      <span class="badge creativity-temp-badge font-mono" id="creativityTempLabel">Temp: 0.65 (Balanced)</span>
+                      <span class="badge creativity-temp-badge font-mono" id="creativityTempLabel">Temp: 0.65
+                        (Balanced)</span>
                     </div>
                     <div class="btn-group w-100 segmented-control" role="group" aria-label="Creativity level selection">
-                      <input type="radio" class="btn-check" name="creativityLevel" id="crePrecise" value="precise" autocomplete="off" />
+                      <input type="radio" class="btn-check" name="creativityLevel" id="crePrecise" value="precise"
+                        autocomplete="off" />
                       <label class="btn btn-outline-secondary" for="crePrecise">Precise</label>
 
-                      <input type="radio" class="btn-check" name="creativityLevel" id="creBalanced" value="balanced" autocomplete="off" checked />
+                      <input type="radio" class="btn-check" name="creativityLevel" id="creBalanced" value="balanced"
+                        autocomplete="off" checked />
                       <label class="btn btn-outline-secondary" for="creBalanced">Balanced</label>
 
-                      <input type="radio" class="btn-check" name="creativityLevel" id="creCreative" value="creative" autocomplete="off" />
+                      <input type="radio" class="btn-check" name="creativityLevel" id="creCreative" value="creative"
+                        autocomplete="off" />
                       <label class="btn btn-outline-secondary" for="creCreative">Creative</label>
 
-                      <input type="radio" class="btn-check" name="creativityLevel" id="creImaginative" value="imaginative" autocomplete="off" />
+                      <input type="radio" class="btn-check" name="creativityLevel" id="creImaginative"
+                        value="imaginative" autocomplete="off" />
                       <label class="btn btn-outline-secondary" for="creImaginative">High</label>
                     </div>
                   </div>
@@ -425,13 +447,8 @@
                       </label>
                       <span class="small text-muted font-mono" id="instructionsCharCounter">0 / 1,000</span>
                     </div>
-                    <textarea
-                      class="form-control"
-                      id="additionalInstructionsInput"
-                      rows="2"
-                      maxlength="1000"
-                      placeholder="e.g., Include 3 bullet points, target college students, avoid jargon, end with a call-to-action..."
-                    ></textarea>
+                    <textarea class="form-control" id="additionalInstructionsInput" rows="2" maxlength="1000"
+                      placeholder="e.g., Include 3 bullet points, target college students, avoid jargon, end with a call-to-action..."></textarea>
                   </div>
 
                   <!-- Generate Button -->
@@ -458,18 +475,22 @@
               <div class="surface-card output-card d-flex flex-column">
                 <div class="card-header-custom flex-wrap gap-2">
                   <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <h2 class="section-card-title mb-0"><i class="bi bi-file-earmark-richtext me-2 text-primary"></i>Generated Output</h2>
+                    <h2 class="section-card-title mb-0"><i
+                        class="bi bi-file-earmark-richtext me-2 text-primary"></i>Generated Output</h2>
                     <div id="outputMetaBadges" class="d-flex gap-1 flex-wrap"></div>
                   </div>
 
                   <div class="output-actions d-flex align-items-center gap-1 flex-wrap">
-                    <button type="button" class="btn btn-sm btn-outline-primary" id="copyOutputBtn" disabled title="Copy generated text to clipboard">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="copyOutputBtn" disabled
+                      title="Copy generated text to clipboard">
                       <i class="bi bi-clipboard me-1"></i><span>Copy</span>
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="regenerateBtn" disabled title="Regenerate using the same prompt">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="regenerateBtn" disabled
+                      title="Regenerate using the same prompt">
                       <i class="bi bi-arrow-repeat me-1"></i><span>Regenerate</span>
                     </button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary" id="downloadOutputBtn" disabled title="Download as .txt file">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="downloadOutputBtn" disabled
+                      title="Download as .txt file">
                       <i class="bi bi-download me-1"></i><span class="d-none d-sm-inline">Export</span>
                     </button>
                   </div>
@@ -494,7 +515,8 @@
                     </div>
                     <h3 class="h5 fw-bold mt-3 mb-1">Ready when you are</h3>
                     <p class="text-muted small mb-0 text-center max-w-sm">
-                      Enter a prompt on the left, pick your content type and tone, and hit <strong>Generate Content</strong> to craft AI-powered text.
+                      Enter a prompt on the left, pick your content type and tone, and hit <strong>Generate
+                        Content</strong> to craft AI-powered text.
                     </p>
                   </div>
 
@@ -519,7 +541,8 @@
                 </div>
 
                 <!-- Metrics Footer -->
-                <div class="output-footer mt-3 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div
+                  class="output-footer mt-3 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
                   <div class="d-flex flex-wrap gap-3 small">
                     <span class="metric-pill">
                       <i class="bi bi-text-paragraph me-1 text-primary"></i>
@@ -553,12 +576,8 @@
                 <label for="historySearchInput" class="form-label small fw-semibold mb-1">Search History</label>
                 <div class="input-group">
                   <span class="input-group-text"><i class="bi bi-search"></i></span>
-                  <input
-                    type="search"
-                    class="form-control"
-                    id="historySearchInput"
-                    placeholder="Search prompts or generated text..."
-                  />
+                  <input type="search" class="form-control" id="historySearchInput"
+                    placeholder="Search prompts or generated text..." />
                 </div>
               </div>
               <div class="col-6 col-md-2">
@@ -586,7 +605,8 @@
                 </select>
               </div>
               <div class="col-md-3 d-flex gap-2 justify-content-md-end">
-                <button type="button" class="btn btn-outline-secondary flex-fill flex-md-grow-0" id="refreshHistoryBtn" title="Refresh history">
+                <button type="button" class="btn btn-outline-secondary flex-fill flex-md-grow-0" id="refreshHistoryBtn"
+                  title="Refresh history">
                   <i class="bi bi-arrow-clockwise me-1"></i>Refresh
                 </button>
                 <button type="button" class="btn btn-outline-danger flex-fill flex-md-grow-0" id="clearAllHistoryBtn">
@@ -608,7 +628,8 @@
           <div id="historyEmptyState" class="surface-card text-center py-5 d-none">
             <div class="empty-orb mx-auto mb-3"><i class="bi bi-clock-history"></i></div>
             <h3 class="h5 fw-bold mb-1">No generation history found</h3>
-            <p class="text-muted small mb-3">Generate text in the Text Generator or try clearing your search filters.</p>
+            <p class="text-muted small mb-3">Generate text in the Text Generator or try clearing your search filters.
+            </p>
             <button type="button" class="btn btn-primary" data-jump="generator">
               <i class="bi bi-magic me-1"></i>Open Text Generator
             </button>
@@ -640,7 +661,10 @@
                 <span class="badge bg-primary-subtle text-primary mb-2">Web Development Practical Project</span>
                 <h2 class="h4 fw-bold mb-2">About TextGenius</h2>
                 <p class="text-muted">
-                  <strong>TextGenius</strong> is a full-stack AI-powered text generation web application designed to help students, writers, marketers, and developers craft high-quality written content rapidly. It combines a clean, responsive Bootstrap 5 &amp; Vanilla JavaScript frontend with a secure Node.js + Express.js backend and MongoDB persistence.
+                  <strong>TextGenius</strong> is a full-stack AI-powered text generation web application designed to
+                  help students, writers, marketers, and developers craft high-quality written content rapidly. It
+                  combines a clean, responsive Bootstrap 5 &amp; Vanilla JavaScript frontend with a secure Node.js +
+                  Express.js backend and MongoDB persistence.
                 </p>
 
                 <h3 class="h6 fw-bold mt-4 mb-3">How It Works (Secure Architecture)</h3>
@@ -649,21 +673,24 @@
                     <div class="arch-step">
                       <span class="arch-num">01</span>
                       <h4 class="h6 fw-semibold mt-2 mb-1">Prompt &amp; Options</h4>
-                      <p class="small text-muted mb-0">The browser sends your prompt, content type, tone, length, and creativity level to Express REST APIs.</p>
+                      <p class="small text-muted mb-0">The browser sends your prompt, content type, tone, length, and
+                        creativity level to Express REST APIs.</p>
                     </div>
                   </div>
                   <div class="col-md-4">
                     <div class="arch-step">
                       <span class="arch-num">02</span>
                       <h4 class="h6 fw-semibold mt-2 mb-1">Server-Side AI Call</h4>
-                      <p class="small text-muted mb-0">Express validates input, enforces rate limits, and invokes the configured real AI API using secret <code>.env</code> keys.</p>
+                      <p class="small text-muted mb-0">Express validates input, enforces rate limits, and invokes the
+                        configured real AI API using secret <code>.env</code> keys.</p>
                     </div>
                   </div>
                   <div class="col-md-4">
                     <div class="arch-step">
                       <span class="arch-num">03</span>
                       <h4 class="h6 fw-semibold mt-2 mb-1">MongoDB Storage</h4>
-                      <p class="small text-muted mb-0">Generated text, word/character counts, and metadata are saved via Mongoose so you can search, view, or delete them anytime.</p>
+                      <p class="small text-muted mb-0">Generated text, word/character counts, and metadata are saved via
+                        Mongoose so you can search, view, or delete them anytime.</p>
                     </div>
                   </div>
                 </div>
@@ -685,7 +712,8 @@
             <div class="col-lg-4">
               <div class="surface-card mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                  <h3 class="h6 fw-bold mb-0"><i class="bi bi-activity me-2 text-primary"></i>Live System Diagnostics</h3>
+                  <h3 class="h6 fw-bold mb-0"><i class="bi bi-activity me-2 text-primary"></i>Live System Diagnostics
+                  </h3>
                   <button type="button" class="btn btn-sm btn-outline-secondary" id="recheckHealthBtn">
                     <i class="bi bi-arrow-clockwise"></i>
                   </button>
@@ -702,8 +730,10 @@
               <div class="surface-card">
                 <h3 class="h6 fw-bold mb-2"><i class="bi bi-shield-lock me-2 text-primary"></i>Security Highlights</h3>
                 <ul class="small text-muted ps-3 mb-0 d-flex flex-column gap-2">
-                  <li>API keys live exclusively in backend <code>.env</code> variables — never bundled or sent to the browser.</li>
-                  <li>Server-side validation, Helmet security headers, and sliding-window rate limiting protect every endpoint.</li>
+                  <li>API keys live exclusively in backend <code>.env</code> variables — never bundled or sent to the
+                    browser.</li>
+                  <li>Server-side validation, Helmet security headers, and sliding-window rate limiting protect every
+                    endpoint.</li>
                   <li>All rendered AI output is HTML-escaped to prevent Cross-Site Scripting (XSS).</li>
                 </ul>
               </div>
@@ -717,7 +747,8 @@
   <!-- =========================================================
        VIEW HISTORY ITEM MODAL
   ========================================================== -->
-  <div class="modal fade" id="viewHistoryModal" tabindex="-1" aria-labelledby="viewHistoryModalLabel" aria-hidden="true">
+  <div class="modal fade" id="viewHistoryModal" tabindex="-1" aria-labelledby="viewHistoryModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-scrollable modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -784,14 +815,18 @@
   </div>
 
   <!-- Toast Container -->
-  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer" aria-live="polite"
+    aria-atomic="true"></div>
 
   <!-- Bootstrap 5.3 Bundle JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
 
   <!-- Application Vanilla JS Modules -->
   <script src="js/utils.js"></script>
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
+  <div class="devik-watermark">© Devik Chourasiya</div>
 </body>
+
 </html>
